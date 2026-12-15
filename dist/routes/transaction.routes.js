@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const transaction_controller_1 = require("../controllers/transaction.controller");
+const roleGuard_1 = require("../middlewares/roleGuard");
+const router = (0, express_1.Router)();
+router.get("/", transaction_controller_1.getTransactions);
+router.post("/", roleGuard_1.requireWorkspaceAdmin, transaction_controller_1.postTransaction);
+router.patch("/:id", roleGuard_1.requireWorkspaceAdmin, transaction_controller_1.patchTransaction);
+router.delete("/:id", roleGuard_1.requireWorkspaceAdmin, transaction_controller_1.deleteTransaction);
+exports.default = router;
